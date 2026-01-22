@@ -1,13 +1,40 @@
 [project]
 name = "digital-account-platform"
 version = "0.1.0"
-description = "Add your description here"
+description = "Digital Account Platform"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "django>=6.0",
-    "django-filter>=25.2",
-    "django-rest-framework>=0.1.0",
-    "psycopg[binary]>=3.3.2",
-    "python-dotenv>=1.2.1",
+    "aiokafka>=0.12.0",
+    "celery>=5.3.6",
+    "dj-database-url>=3.1.0",
+    "django>=5.0",
+    "django-cors-headers>=4.3.1",
+    "django-filter>=23.5",
+    "django-prometheus>=2.3.1",
+    "djangorestframework>=3.14.0",
+    "gunicorn>=21.2.0",
+    "kafka-python-ng>=2.2.0",
+    "psycopg[binary]>=3.1.18",
+    "pydantic>=2.6.1",
+    "python-dotenv>=1.0.1",
+    "redis>=5.0.1",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-django>=4.8.0",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-django>=4.11.1",
+    "requests>=2.32.5",
+]
+

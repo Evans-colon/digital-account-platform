@@ -15,8 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/accounts/', include('accounts.api.urls')),
+    path('api/transactions/', include('transactions.api.urls')),
+    path('api/payments/', include('payments.api.urls')), # Placeholder
+    path('', include('django_prometheus.urls')),
 ]

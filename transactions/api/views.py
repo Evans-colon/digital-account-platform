@@ -1,7 +1,9 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import TransferSerializer, DepositSerializer
+from .serializers import TransferSerializer, DepositSerializer, TransactionSerializer
+from transactions.models import Transaction
+from django.db.models import Q
 from transactions.services import TransactionService
 from transactions.dto import TransferDTO, DepositDTO
 from accounts.models import Account
@@ -55,3 +57,20 @@ class DepositView(APIView):
             return Response({"errors": result.errors}, status=status.HTTP_400_BAD_REQUEST)
             
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class TransactionListView(APIView):
+    def get(self, request):
+        if not request.user.is_authenticated:
+            return Response({"error": "Unauthorized"}, status=status.HTTP_401_UNAUTHORIZED)
+        
+        try:
+            account = request.user.account
+        except Account.DoesNotExist:
+            return Response({"error": "User has no account"}, status=status.HTTP_400_BAD_REQUEST)
+
+        transactions = Transaction.objects.filter(
+            Q(sender=account) | Q(receiver=account)
+        ).order_by('-timestamp')
+        
+        serializer = TransactionSerializer(transactions, many=True)
+        return Response(serializer.data)

@@ -12,9 +12,10 @@ services:
       - redis
       - kafka
     environment:
+      - DEBUG=False
       - DATABASE_URL=postgres://postgres:postgres@db:5432/digital_account
       - CELERY_BROKER_URL=redis://redis:6379/0
-      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
     networks:
       - app-network
 
@@ -28,6 +29,7 @@ services:
       - db
       - kafka
     environment:
+      - DEBUG=False
       - DATABASE_URL=postgres://postgres:postgres@db:5432/digital_account
       - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
     networks:
@@ -88,6 +90,21 @@ services:
       - "3000:3000"
     depends_on:
       - prometheus
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api
+    depends_on:
+      - web
     networks:
       - app-network
 

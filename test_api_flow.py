@@ -3,7 +3,7 @@ import json
 import time
 from decimal import Decimal
 
-BASE_URL = "http://localhost:8001"
+BASE_URL = "http://localhost:8000"
 HEADERS = {'Content-Type': 'application/json'}
 
 def print_result(step, response):
